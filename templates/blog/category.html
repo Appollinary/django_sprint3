@@ -1,11 +1,14 @@
-<h1>Категория: {{ category.title }}</h1>
-<ul>
-{% for post in posts %}
-    <li>
-        <a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a>
-        ({{ post.pub_date }})
-    </li>
-{% empty %}
-    <li>Публикаций нет</li>
+{% extends "base.html" %}
+{% block title %}
+  Публикации в категории «{{ category.title }}»
+{% endblock %}
+{% block content %}
+<h1>Публикации в категории «{{ category.title }}»</h1>
+<p class="mb-5">{{ category.description }}</p>
+{% for post in post_list %}
+  <article class="mb-5">  
+    {% include "includes/post_card.html" %}
+  </article>   
 {% endfor %}
-</ul>
+
+{% endblock %}
