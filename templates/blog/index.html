@@ -1,12 +1,11 @@
-{% extends "base.html" %}
-{% block title %}
-  Лента записей
-{% endblock %}
-{% block content %}
-  <h1 class="mb-5">Лента записей</h1>
-  {% for post in post_list %}
-    <article class="mb-5">  
-      {% include "includes/post_card.html" %}
-    </article>   
-  {% endfor %}
-{% endblock %}
+<h1>Последние публикации</h1>
+<ul>
+{% for post in posts %}
+    <li>
+        <a href="{% url 'blog:post_detail' post.pk %}">{{ post.title }}</a>
+        ({{ post.pub_date }})
+    </li>
+{% empty %}
+    <li>Публикаций нет</li>
+{% endfor %}
+</ul>
